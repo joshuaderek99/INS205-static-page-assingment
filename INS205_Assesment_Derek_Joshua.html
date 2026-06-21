@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+
+<html>
+    <head>
+        <meta charset="UTF-8">
+        <title>Derek Joshua INS205 Assesment</title>
+        <style>
+            
+            body{
+                background: #a5d6a7 ;
+                text-align: center;
+                margin : 20px;
+                font-family: 'Lucida Sans', 'Lucida Sans Regular', 'Lucida Grande', 'Lucida Sans Unicode', Geneva, Verdana, sans-serif;
+            }   
+
+    
+            /* This has the style for the border around the main text */
+            /* It also adds a little formatting to the text */
+            div {
+                background: rgb(216, 216, 216);
+                border-style: solid;
+                border-radius: 5px;
+                border-color: black;
+                border-width: 2px;
+                text-align: center;
+                padding: 10px;
+                margin-left: 100px;
+                margin-right: 100px;
+                color: rgb(0, 0, 0);
+                box-shadow: 3px 3px 5px rgb(80, 80, 80);   
+            }
+
+    
+
+            .contact button{
+                background-color: #1b5e20 ;
+                border: none;
+                width: 120px;
+                height: 30px;
+                border-radius: 5px;
+                color: white;
+            }
+
+            .contact button:hover{
+                border: solid;
+                border-width: 2px ;
+                border-color:#1b5e20;
+                color: #1b5e20;
+                background-color: #ffffff;
+                cursor: pointer;
+                transform: scale(1.08);
+            }
+
+            .contact button:active{
+                background-color: black;
+                color: white;
+                border: 2px;
+                border-color:white ;
+            }
+
+            .contact a{
+                color: white;
+            }
+
+            .contact a:active{
+                color: white;
+            }
+    
+        </style>
+    </head>
+    <body>
+        <h1>Derek Joshua's Static Web Application</h1>
+        <div id ="card">
+            <section class="intro">
+                <h2>About Me</h2>
+                <p>This Page was Built by Derek Joshua Akpologun.</p>
+                <p>Computer Science Department</p>
+                <p>Matric. Number: UJ/2024/NS/0786</p>
+                <p>Level: 200 lvl</p>
+            </section>
+            <section class="about">
+                <h2>About This Page</h2>
+                <p>This page is used to provdie information about me.</p>
+                <p>It also provides a way for the user to easily contact me through my email.</p>
+                <p>It provides Better Assessibility and Inclusivity.</p>
+                <p>It is related to User Centred Design (UCD) in the course INS205.</p>
+            </section>
+            <section class="contact">
+                <h2>Contact</h2>
+                <p>You can contact me from my UNIJOS email by clicking the button below.</p>
+                <a href="mailto:joshuaderek93@gmail.com"><button>Send Email</button></a>
+            </section>
+        </div>
+
+        <script>
+            const matric = "UJ/2024/NS/0786";
+
+            function hashString(srt){
+                let hash = 0;
+                for (let i = 0; i < srt.length; i++){
+                    hash = (hash * 31 + str.charCodeAt(i)) >>> 0;
+                }
+                return hash;
+            }
+
+            // Normalise input
+            const normalised = matric.trim().toUpperCase();
+
+            // Map the hash to a hu value between 0 and 359 degrees
+            const hue = hashString(normalised) % 360;
+
+            // Build an HSL colour : fixed saturation & lightness, varying hue
+            const buttonColor = 'hsl(${hue}, 65%, 45%)';
+
+            // Apply the color to the Send Email button
+            document.getElementById("send-btn").style.background = buttonColor;
+        </script>
+    </body>
+</html>
